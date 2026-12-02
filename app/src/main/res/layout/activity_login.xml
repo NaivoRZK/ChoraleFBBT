@@ -1,210 +1,329 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8F7"
-    android:fillViewport="true">
+    android:background="#FFFFFF"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="24dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <!-- Titre principal -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:text="Chorale FBBT"
+        android:textColor="#181A19"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- En-tête : Chorale FBBT + boutons Nuage / Paramètres -->
+    <!-- Libellé VOUS ÊTES -->
+    <TextView
+        android:id="@+id/tvVousEtes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:letterSpacing="0.14"
+        android:text="VOUS ÊTES"
+        android:textColor="#4B524E"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <!-- Onglets Admin / Membre -->
+    <LinearLayout
+        android:id="@+id/layoutTabs"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvVousEtes">
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/tabAdmin"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp">
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/tvTabAdmin"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Chorale FBBT"
-                android:textColor="#1B221E"
-                android:textSize="32sp"
+                android:text="Admin"
+                android:textColor="#2E7D46"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <ImageButton
-                android:id="@+id/btnCloudStatus"
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/bg_circle_outline"
-                android:contentDescription="Statut hors ligne ou cloud"
-                android:padding="11dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_cloud_off"
-                app:tint="#1E7A46" />
-
-            <ImageButton
-                android:id="@+id/btnSettings"
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:background="@drawable/bg_circle_outline"
-                android:contentDescription="Paramètres"
-                android:padding="11dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_settings"
-                app:tint="#1E7A46" />
+            <View
+                android:id="@+id/indicatorAdmin"
+                android:layout_width="56dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="8dp"
+                android:background="#2E7D46" />
         </LinearLayout>
 
-        <!-- VOUS ÊTES -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:letterSpacing="0.12"
-            android:text="VOUS ÊTES"
-            android:textColor="#626E67"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <!-- Onglets Admin / Membre -->
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabRole"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@android:color/transparent"
-            app:tabGravity="fill"
-            app:tabIndicatorColor="#1E7A46"
-            app:tabIndicatorFullWidth="true"
-            app:tabIndicatorHeight="2.5dp"
-            app:tabMode="fixed"
-            app:tabSelectedTextColor="#1E7A46"
-            app:tabTextAppearance="@style/TextAppearance.AppCompat.Medium"
-            app:tabTextColor="#626E67">
-
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Admin" />
-
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Membre" />
-        </com.google.android.material.tabs.TabLayout>
-
-        <!-- Champs Admin : NOM, PRÉNOM, CODE PIN -->
         <LinearLayout
-            android:id="@+id/layoutAdminFields"
-            android:layout_width="match_parent"
+            android:id="@+id/tabMembre"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="vertical">
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="4dp">
 
             <TextView
+                android:id="@+id/tvTabMembre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.1"
-                android:text="NOM"
-                android:textColor="#55615A"
-                android:textSize="12sp"
+                android:text="Membre"
+                android:textColor="#555B57"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etLastName"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
+            <View
+                android:id="@+id/indicatorMembre"
+                android:layout_width="56dp"
+                android:layout_height="3dp"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_input_field"
-                android:hint="Votre nom"
-                android:inputType="textPersonName|textCapWords"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1B221E"
-                android:textColorHint="#8A948E"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:letterSpacing="0.1"
-                android:text="PRÉNOM"
-                android:textColor="#55615A"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etFirstName"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_input_field"
-                android:hint="Votre prénom"
-                android:inputType="textPersonName|textCapWords"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1B221E"
-                android:textColorHint="#8A948E"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:letterSpacing="0.1"
-                android:text="CODE PIN"
-                android:textColor="#55615A"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etPin"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_input_field"
-                android:hint="4 chiffres"
-                android:inputType="numberPassword"
-                android:maxLength="4"
-                android:paddingHorizontal="16dp"
-                android:textColor="#1B221E"
-                android:textColorHint="#8A948E"
-                android:textSize="16sp" />
-
-            <!-- Conservé pour compatibilité avec votre LoginActivity.kt actuel -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <View android:id="@+id/pinDot1" android:layout_width="1dp" android:layout_height="1dp" />
-                <View android:id="@+id/pinDot2" android:layout_width="1dp" android:layout_height="1dp" />
-                <View android:id="@+id/pinDot3" android:layout_width="1dp" android:layout_height="1dp" />
-                <View android:id="@+id/pinDot4" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn1" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn2" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn3" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn4" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn5" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn6" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn7" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn8" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn9" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btn0" android:layout_width="1dp" android:layout_height="1dp" />
-                <Button android:id="@+id/btnDelete" android:layout_width="1dp" android:layout_height="1dp" />
-            </LinearLayout>
+                android:background="#2E7D46"
+                android:visibility="invisible" />
         </LinearLayout>
-
-        <!-- Bouton Se connecter -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="#1E7A46"
-            android:text="Se connecter"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            app:cornerRadius="28dp" />
-
     </LinearLayout>
-</ScrollView>
+
+    <!-- 4 indicateurs circulaires du code PIN -->
+    <LinearLayout
+        android:id="@+id/layoutPinDots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTabs">
+
+        <View
+            android:id="@+id/dot1"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@drawable/bg_dot_off" />
+
+        <View
+            android:id="@+id/dot2"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@drawable/bg_dot_off" />
+
+        <View
+            android:id="@+id/dot3"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@drawable/bg_dot_off" />
+
+        <View
+            android:id="@+id/dot4"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@drawable/bg_dot_off" />
+    </LinearLayout>
+
+    <!-- Message d'information en mode Membre -->
+    <TextView
+        android:id="@+id/tvMembreHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Accès direct à la liste des chants pour les membres."
+        android:textColor="#4B524E"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/btnSeConnecter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTabs" />
+
+    <!-- Clavier numérique circulaire 3x4 -->
+    <GridLayout
+        android:id="@+id/gridKeypad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:columnCount="3"
+        android:rowCount="4"
+        app:layout_constraintBottom_toTopOf="@id/btnSeConnecter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutPinDots"
+        app:layout_constraintVertical_bias="0.45">
+
+        <TextView
+            android:id="@+id/btn1"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="1"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn2"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="2"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn3"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="3"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn4"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="4"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn5"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn6"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="6"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn7"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="7"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn8"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="8"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btn9"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="9"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <View
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp" />
+
+        <TextView
+            android:id="@+id/btn0"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#F4F6F5"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="#181A19"
+            android:textSize="25sp" />
+
+        <ImageButton
+            android:id="@+id/btnBackspace"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_circle_button"
+            android:backgroundTint="#E5F1E8"
+            android:contentDescription="Effacer"
+            android:padding="20dp"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_input_delete"
+            app:tint="#181A19" />
+    </GridLayout>
+
+    <!-- Bouton principal Se connecter -->
+    <Button
+        android:id="@+id/btnSeConnecter"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_btn_login_green"
+        android:text="Se connecter"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
